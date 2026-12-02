@@ -309,26 +309,6 @@
 
     .lightbox-close:hover { color: var(--ink); }
 
-    /* ─── VIEW TABS ─── */
-    .view-tabs-wrap { max-width: 1100px; margin: 0 auto; padding: 1.6rem 2rem 0; }
-    .view-tabs { display: flex; border-bottom: 1px solid var(--rule); }
-    .view-tab {
-      font-family: 'Source Serif 4', serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 0.6rem 1.5rem;
-      border: none;
-      background: none;
-      color: var(--ink-muted);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .view-tab:hover { color: var(--green-deep); }
-    .view-tab.active { color: var(--green-deep); border-bottom-color: var(--green-deep); }
-
     /* ─── COLUMN LIST (index view) ─── */
     .column-list { display: flex; flex-direction: column; gap: 0; }
 
@@ -500,8 +480,8 @@
     }
 
     
-    #columnView .column-list-wrap,
-    #columnView .article-view { max-width: 760px; }
+    #column .column-list-wrap,
+    #column .article-view { max-width: 760px; }
 
     /* ─── REPORT LINK ─── */
     .report-link-wrap {
@@ -597,6 +577,8 @@
       .report-arrow { display: none; }
     }
 
+    .report-card + .report-card { margin-top: 1.2rem; }
+
     /* ─── FOOTER ─── */
     footer { border-top: 1px solid var(--rule); padding: 2.5rem 2rem; }
 
@@ -672,15 +654,8 @@
     </div>
   </div>
 
-  <div class="view-tabs-wrap">
-    <div class="view-tabs" role="tablist">
-      <button class="view-tab active" data-view="works" role="tab">Works</button>
-      <button class="view-tab" data-view="column" role="tab">Column</button>
-    </div>
-  </div>
-
   <!-- GALLERY -->
-  <div class="gallery-wrap" id="worksView">
+  <div class="gallery-wrap">
     <div class="gallery-grid" id="galleryGrid">
 
       <!-- item 1 -->
@@ -1075,12 +1050,34 @@
           <div class="report-arrow">→</div>
         </div>
       </a>
+
+      <a href="report2.html" class="report-card">
+        <div class="report-card-inner">
+          <div class="report-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" width="56" height="56">
+              <rect x="10" y="8" width="44" height="48" fill="none" stroke="#4a5c3a" stroke-width="1.6" opacity="0.6"/>
+              <rect x="14" y="12" width="36" height="40" fill="#a8c4a0" opacity="0.2"/>
+              <circle cx="32" cy="26" r="8" fill="#6b8a5e" opacity="0.7"/>
+              <path d="M16 52 Q16 38 32 38 Q48 38 48 52 Z" fill="#4a5c3a" opacity="0.65"/>
+              <circle cx="32" cy="26" r="8" fill="none" stroke="#4a5c3a" stroke-width="1.2" opacity="0.6"/>
+              <line x1="18" y1="58" x2="46" y2="58" stroke="#7a8c9a" stroke-width="1" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="report-text">
+            <div class="report-eyebrow">特集ページ — report 02</div>
+            <div class="report-title">美術に関する歴史上の人物</div>
+            <div class="report-desc">美術の歴史を動かした画家・彫刻家・建築家たち。時代ごとに、人物とその仕事をたどる人物図鑑。</div>
+          </div>
+          <div class="report-arrow">→</div>
+        </div>
+      </a>
     </div>
 
   </div><!-- /gallery-wrap -->
 
   <!-- COLUMN -->
-  <div class="gallery-wrap" id="columnView" hidden>
+  <div class="gallery-wrap" id="column">
+    <div class="section-label">Column</div>
     <div class="column-list-wrap" id="listView">
       <div class="column-list">
 
@@ -1142,7 +1139,7 @@
       <button class="article-back" id="backBtn">← Column 一覧へ</button>
       <div id="articleContent"></div>
     </div>
-  </div><!-- /columnView -->
+  </div><!-- /column -->
 
   <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
@@ -1221,23 +1218,6 @@
       if (e.key === 'Escape') closeLightbox();
     });
   
-    // ── View switch (Works / Column) ──
-    const viewTabs   = document.querySelectorAll('.view-tab');
-    const worksView  = document.getElementById('worksView');
-    const columnView = document.getElementById('columnView');
-    const filterBar  = document.querySelector('.filter-bar');
-
-    function switchView(view) {
-      const isColumn = view === 'column';
-      worksView.hidden  = isColumn;
-      columnView.hidden = !isColumn;
-      filterBar.style.display = isColumn ? 'none' : '';
-      viewTabs.forEach(t => t.classList.toggle('active', t.dataset.view === view));
-      try { history.replaceState(null, '', isColumn ? '#column' : location.pathname + location.search); } catch (e) {}
-    }
-
-    viewTabs.forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
-
     // ── Column ──
     const articles = {
       1: {
@@ -1343,13 +1323,13 @@
       `;
       document.getElementById('listView').classList.add('hidden');
       document.getElementById('articleView').classList.add('open');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('column').scrollIntoView({ behavior: 'smooth' });
     }
 
     document.getElementById('backBtn').addEventListener('click', () => {
       document.getElementById('articleView').classList.remove('open');
       document.getElementById('listView').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('column').scrollIntoView({ behavior: 'smooth' });
     });
 
     document.querySelectorAll('.column-card').forEach(card => {
@@ -1359,7 +1339,6 @@
       });
     });
 
-    if (location.hash === '#column') switchView('column');
   </script>
 </body>
 </html>
