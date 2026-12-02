@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>特集｜美術に関する歴史上の人物 — Fragments of Color</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:  #4a5c3a;
+      --green-mid:   #6b8a5e;
+      --green-light: #a8c4a0;
+      --slate-blue:  #7a8c9a;
+      --bg:          #f5f3ee;
+      --bg-card:     #faf9f6;
+      --ink:         #2c2c28;
+      --ink-muted:   #6a6a62;
+      --rule:        #d4d0c8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Source Serif 4', 'Noto Serif JP', serif;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* ─── HEADER ─── */
+    header { border-top: 3px solid var(--green-deep); padding: 0 2rem; }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .site-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--green-deep);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .site-subtitle {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.1rem;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+
+    nav a {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active { color: var(--green-deep); }
+
+    /* ─── PAGE HEADER ─── */
+    .page-header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 2.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .page-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--slate-blue);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .page-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 1px;
+      background: var(--slate-blue);
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: var(--green-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* ─── REPORT ─── */
+    .report-wrap { max-width: 1000px; margin: 0 auto; padding: 2.5rem 2rem 5rem; }
+    .era-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.8rem; }
+    .era-nav a { font-size: 0.72rem; letter-spacing: 0.1em; padding: 0.35rem 0.9rem; border: 1px solid var(--rule); color: var(--ink-muted); text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+    .era-nav a:hover { border-color: var(--green-mid); color: var(--green-deep); }
+    .era { margin-bottom: 3rem; scroll-margin-top: 1.5rem; }
+    .era-title { font-family: 'Playfair Display', 'Noto Serif JP', serif; font-style: italic; font-size: 1.3rem; font-weight: 400; color: var(--green-deep); }
+    .era-sub { font-size: 0.72rem; color: var(--slate-blue); letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .table-scroll { overflow-x: auto; }
+    .people { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 640px; }
+    .people th { background: var(--green-deep); color: #f0ede6; font-weight: 400; font-size: 0.7rem; letter-spacing: 0.12em; text-align: left; padding: 0.6rem 0.9rem; }
+    .people td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.7; }
+    .people tr:nth-child(even) td { background: rgba(74,92,58,0.04); }
+    .p-name { font-family: 'Playfair Display', 'Noto Serif JP', serif; color: var(--green-deep); white-space: nowrap; }
+    .p-country { color: var(--slate-blue); white-space: nowrap; font-size: 0.8rem; }
+    .p-years { color: var(--ink-muted); white-space: nowrap; font-size: 0.8rem; }
+    .back-link { display: inline-block; margin-top: 1rem; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-mid); text-decoration: none; border-bottom: 1px solid transparent; }
+    .back-link:hover { border-color: var(--green-mid); }
+
+    /* ─── FOOTER ─── */
+    footer { border-top: 1px solid var(--rule); padding: 2.5rem 2rem; }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--green-deep);
+    }
+
+    .footer-note {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 800px) {
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+      nav ul { gap: 1.2rem; }
+      .report-wrap { padding: 2rem 1.2rem 4rem; }
+      .footer-inner { flex-direction: column; gap: 1rem; text-align: center; }
+      .footer-note { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div>
+        <a href="index.html" class="site-title">Fragments of Color</a>
+        <div class="site-subtitle">An Art History Fan Site</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  
+  <div class="page-header">
+    <div class="page-eyebrow">Special Feature — Report 01</div>
+    <h1 class="page-title">美術に関する歴史上の人物</h1>
+    <p class="page-desc">古代から現代まで、美術の歴史を動かした画家・彫刻家・建築家たち。</p>
+  </div>
+
+  <div class="report-wrap">
+    <nav class="era-nav" aria-label="時代で絞り込み"><a href="#era0">古代・中世</a><a href="#era1">ルネサンス</a><a href="#era2">バロック</a><a href="#era3">18〜19世紀前半</a><a href="#era4">印象派・後期印象派</a><a href="#era5">世紀末</a><a href="#era6">20世紀</a><a href="#era7">日本</a></nav>
+
+      <section class="era" id="era0">
+        <h2 class="era-title">古代・中世</h2>
+        <div class="era-sub">Antiquity & Medieval</div>
+        <div class="table-scroll"><table class="people">
+          <thead><tr><th>名前</th><th>国</th><th>生没年</th><th>解説</th></tr></thead>
+          <tbody><tr><td class="p-name">ペイディアス</td><td class="p-country">ギリシャ</td><td class="p-years">前480頃〜前430頃</td><td>パルテノン神殿の彫刻群を統括したとされる、古代ギリシャ最大の彫刻家。</td></tr><tr><td class="p-name">ジョット・ディ・ボンドーネ</td><td class="p-country">イタリア</td><td class="p-years">1267頃〜1337</td><td>平面的だった中世絵画に奥行きと感情表現を持ち込み、ルネサンスの先駆けとなった。</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section class="era" id="era1">
+        <h2 class="era-title">ルネサンス</h2>
+        <div class="era-sub">Renaissance</div>
+        <div class="table-scroll"><table class="people">
+          <thead><tr><th>名前</th><th>国</th><th>生没年</th><th>解説</th></tr></thead>
+          <tbody><tr><td class="p-name">ブルネレスキ</td><td class="p-country">イタリア</td><td class="p-years">1377〜1446</td><td>フィレンツェ大聖堂のドームを設計し、透視図法の実験でも知られる建築家。</td></tr><tr><td class="p-name">ヤン・ファン・エイク</td><td class="p-country">フランドル</td><td class="p-years">1390頃〜1441</td><td>油彩技法を高度に発展させ、驚くほど細密な描写を実現した初期ネーデルラント絵画の巨匠。</td></tr><tr><td class="p-name">マサッチョ</td><td class="p-country">イタリア</td><td class="p-years">1401〜1428</td><td>透視図法を絵画に本格的に取り入れた先駆者。20代半ばで早世した。</td></tr><tr><td class="p-name">ボッティチェリ</td><td class="p-country">イタリア</td><td class="p-years">1445頃〜1510</td><td>《ヴィーナスの誕生》《春》で知られる、流れるような線の美しさが特徴の画家。</td></tr><tr><td class="p-name">レオナルド・ダ・ヴィンチ</td><td class="p-country">イタリア</td><td class="p-years">1452〜1519</td><td>《モナ・リザ》《最後の晩餐》を描き、解剖学や工学にも通じた万能人。</td></tr><tr><td class="p-name">デューラー</td><td class="p-country">ドイツ</td><td class="p-years">1471〜1528</td><td>版画で名を高めた北方ルネサンスの巨匠。緻密な銅版画と自画像で知られる。</td></tr><tr><td class="p-name">ミケランジェロ</td><td class="p-country">イタリア</td><td class="p-years">1475〜1564</td><td>《ダビデ像》とシスティーナ礼拝堂天井画を手がけた、彫刻家・画家・建築家。</td></tr><tr><td class="p-name">ラファエロ</td><td class="p-country">イタリア</td><td class="p-years">1483〜1520</td><td>優美な聖母子像と《アテナイの学堂》で知られる、盛期ルネサンスの画家。</td></tr><tr><td class="p-name">ティツィアーノ</td><td class="p-country">イタリア</td><td class="p-years">1488頃〜1576</td><td>ヴェネツィア派を代表する色彩の画家。後世の画家に大きな影響を与えた。</td></tr><tr><td class="p-name">ブリューゲル（父）</td><td class="p-country">フランドル</td><td class="p-years">1525頃〜1569</td><td>農民の暮らしや諺を題材にした風俗画で知られる。《バベルの塔》など。</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section class="era" id="era2">
+        <h2 class="era-title">バロック</h2>
+        <div class="era-sub">Baroque</div>
+        <div class="table-scroll"><table class="people">
+          <thead><tr><th>名前</th><th>国</th><th>生没年</th><th>解説</th></tr></thead>
+          <tbody><tr><td class="p-name">カラヴァッジョ</td><td class="p-country">イタリア</td><td class="p-years">1571〜1610</td><td>強烈な明暗対比（テネブリズム）で劇的な場面を描いた、バロックの先駆者。</td></tr><tr><td class="p-name">ルーベンス</td><td class="p-country">フランドル</td><td class="p-years">1577〜1640</td><td>躍動感あふれる大画面と豊満な人体表現で、バロック絵画を代表する画家。</td></tr><tr><td class="p-name">アルテミジア・ジェンティレスキ</td><td class="p-country">イタリア</td><td class="p-years">1593〜1656頃</td><td>カラヴァッジョの影響を受け、力強い女性像を描いた、女性画家の先駆者。</td></tr><tr><td class="p-name">ベルニーニ</td><td class="p-country">イタリア</td><td class="p-years">1598〜1680</td><td>《聖テレサの法悦》など、動きと感情にあふれた彫刻でバロック美術を牽引した。</td></tr><tr><td class="p-name">ベラスケス</td><td class="p-country">スペイン</td><td class="p-years">1599〜1660</td><td>宮廷画家として《ラス・メニーナス》を描いた、スペイン黄金時代の巨匠。</td></tr><tr><td class="p-name">レンブラント</td><td class="p-country">オランダ</td><td class="p-years">1606〜1669</td><td>光と影の表現と内面に迫る肖像画に優れ、自画像を生涯描き続けた。</td></tr><tr><td class="p-name">フェルメール</td><td class="p-country">オランダ</td><td class="p-years">1632〜1675</td><td>窓辺の柔らかな光を描いた室内画で知られる。現存する作品は30数点ほど。</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section class="era" id="era3">
+        <h2 class="era-title">18〜19世紀前半</h2>
+        <div class="era-sub">Neoclassicism & Romanticism</div>
+        <div class="table-scroll"><table class="people">
+          <thead><tr><th>名前</th><th>国</th><th>生没年</th><th>解説</th></tr></thead>
+          <tbody><tr><td class="p-name">ゴヤ</td><td class="p-country">スペイン</td><td class="p-years">1746〜1828</td><td>宮廷画家から出発し、戦争の悲惨さや人間の闇を描いた近代絵画の先駆者。</td></tr><tr><td class="p-name">ダヴィッド</td><td class="p-country">フランス</td><td class="p-years">1748〜1825</td><td>新古典主義を代表する画家。《ナポレオンの戴冠式》など革命期・帝政期の絵画を担った。</td></tr><tr><td class="p-name">ターナー</td><td class="p-country">イギリス</td><td class="p-years">1775〜1851</td><td>光と大気を溶かすように描いた風景画で、のちの印象派にも影響を与えた。</td></tr><tr><td class="p-name">ドラクロワ</td><td class="p-country">フランス</td><td class="p-years">1798〜1863</td><td>《民衆を導く自由の女神》で知られる、色彩豊かなロマン主義の旗手。</td></tr><tr><td class="p-name">ミレー</td><td class="p-country">フランス</td><td class="p-years">1814〜1875</td><td>《落穂拾い》《晩鐘》など、農民の労働を敬意をもって描いたバルビゾン派の画家。</td></tr><tr><td class="p-name">クールベ</td><td class="p-country">フランス</td><td class="p-years">1819〜1877</td><td>「見えるものだけを描く」と宣言し、写実主義を打ち立てた画家。</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section class="era" id="era4">
+        <h2 class="era-title">印象派・後期印象派</h2>
+        <div class="era-sub">Impressionism & Post-Impressionism</div>
+        <div class="table-scroll"><table class="people">
+          <thead><tr><th>名前</th><th>国</th><th>生没年</th><th>解説</th></tr></thead>
+          <tbody><tr><td class="p-name">マネ</td><td class="p-country">フランス</td><td class="p-years">1832〜1883</td><td>《草上の昼食》《オランピア》で物議をかもし、印象派の画家たちに慕われた。</td></tr><tr><td class="p-name">ドガ</td><td class="p-country">フランス</td><td class="p-years">1834〜1917</td><td>バレエの踊り子を題材に、大胆な構図と動きの瞬間をとらえた。</td></tr><tr><td class="p-name">セザンヌ</td><td class="p-country">フランス</td><td class="p-years">1839〜1906</td><td>対象を円筒・球・円錐でとらえ直し、「近代絵画の父」と呼ばれた。</td></tr><tr><td class="p-name">モネ</td><td class="p-country">フランス</td><td class="p-years">1840〜1926</td><td>《印象・日の出》で印象派の名の由来をつくり、晩年は《睡蓮》の連作に取り組んだ。</td></tr><tr><td class="p-name">ルノワール</td><td class="p-country">フランス</td><td class="p-years">1841〜1919</td><td>柔らかな筆致と明るい色彩で、人物や日常の幸福な情景を描いた。</td></tr><tr><td class="p-name">ベルト・モリゾ</td><td class="p-country">フランス</td><td class="p-years">1841〜1895</td><td>印象派展に参加した数少ない女性画家。家庭の情景を軽やかな筆致で描いた。</td></tr><tr><td class="p-name">メアリー・カサット</td><td class="p-country">アメリカ</td><td class="p-years">1844〜1926</td><td>パリで印象派に加わったアメリカ人画家。母子像で知られる。</td></tr><tr><td class="p-name">ゴーギャン</td><td class="p-country">フランス</td><td class="p-years">1848〜1903</td><td>タヒチで鮮やかな色面の絵を描き、象徴主義やその後の美術に影響を与えた。</td></tr><tr><td class="p-name">ゴッホ</td><td class="p-country">オランダ</td><td class="p-years">1853〜1890</td><td>渦巻く筆致と強い色彩で、《星月夜》《ひまわり》などを描いた。</td></tr><tr><td class="p-name">スーラ</td><td class="p-country">フランス</td><td class="p-years">1859〜1891</td><td>小さな色の点を並べる「点描」を確立した、新印象派の中心人物。</td></tr><tr><td class="p-name">ロートレック</td><td class="p-country">フランス</td><td class="p-years">1864〜1901</td><td>モンマルトルの夜の世界を描き、ポスター芸術の先駆けとなった。</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section class="era" id="era5">
+        <h2 class="era-title">世紀末</h2>
+        <div class="era-sub">Fin de siècle</div>
+        <div class="table-scroll"><table class="people">
+          <thead><tr><th>名前</th><th>国</th><th>生没年</th><th>解説</th></tr></thead>
+          <tbody><tr><td class="p-name">ロダン</td><td class="p-country">フランス</td><td class="p-years">1840〜1917</td><td>《考える人》《地獄の門》などで知られる、近代彫刻の父。</td></tr><tr><td class="p-name">ガウディ</td><td class="p-country">スペイン</td><td class="p-years">1852〜1926</td><td>サグラダ・ファミリアを手がけた、曲線と自然の造形で知られる建築家。</td></tr><tr><td class="p-name">クリムト</td><td class="p-country">オーストリア</td><td class="p-years">1862〜1918</td><td>金箔を用いた装飾的な画面の《接吻》で知られる、ウィーン分離派の中心人物。</td></tr><tr><td class="p-name">ムンク</td><td class="p-country">ノルウェー</td><td class="p-years">1863〜1944</td><td>不安や孤独を表現した《叫び》で知られる、表現主義の先駆者。</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section class="era" id="era6">
+        <h2 class="era-title">20世紀</h2>
+        <div class="era-sub">Modern & Contemporary</div>
+        <div class="table-scroll"><table class="people">
+          <thead><tr><th>名前</th><th>国</th><th>生没年</th><th>解説</th></tr></thead>
+          <tbody><tr><td class="p-name">マティス</td><td class="p-country">フランス</td><td class="p-years">1869〜1954</td><td>純粋な色彩の対比で画面を構成した、野獣派（フォーヴィスム）の中心人物。</td></tr><tr><td class="p-name">モンドリアン</td><td class="p-country">オランダ</td><td class="p-years">1872〜1944</td><td>直線と三原色だけで構成する、抽象絵画へ到達した。</td></tr><tr><td class="p-name">カンディンスキー</td><td class="p-country">ロシア</td><td class="p-years">1866〜1944</td><td>具体的な対象を描かない、抽象絵画の創始者の一人。</td></tr><tr><td class="p-name">クレー</td><td class="p-country">スイス</td><td class="p-years">1879〜1940</td><td>線と色彩による詩的な小品で知られる。バウハウスで教えた。</td></tr><tr><td class="p-name">ピカソ</td><td class="p-country">スペイン</td><td class="p-years">1881〜1973</td><td>キュビスムを生み出し、《ゲルニカ》を描いた20世紀美術の巨人。</td></tr><tr><td class="p-name">デュシャン</td><td class="p-country">フランス</td><td class="p-years">1887〜1968</td><td>既製品の便器を作品とした《泉》で、芸術の概念そのものを問い直した。</td></tr><tr><td class="p-name">ル・コルビュジエ</td><td class="p-country">スイス</td><td class="p-years">1887〜1965</td><td>近代建築の巨匠。国立西洋美術館の設計も手がけた。</td></tr><tr><td class="p-name">ジョージア・オキーフ</td><td class="p-country">アメリカ</td><td class="p-years">1887〜1986</td><td>大きく拡大した花や砂漠の風景で知られる、アメリカ近代美術を代表する画家。</td></tr><tr><td class="p-name">ダリ</td><td class="p-country">スペイン</td><td class="p-years">1904〜1989</td><td>《記憶の固執》など、夢のような光景を精密に描いたシュルレアリスムの画家。</td></tr><tr><td class="p-name">フリーダ・カーロ</td><td class="p-country">メキシコ</td><td class="p-years">1907〜1954</td><td>自らの体験を主題にした、強烈な自画像で知られる。</td></tr><tr><td class="p-name">ポロック</td><td class="p-country">アメリカ</td><td class="p-years">1912〜1956</td><td>キャンバスに絵具を垂らす「ドリッピング」で、抽象表現主義を代表した。</td></tr><tr><td class="p-name">ウォーホル</td><td class="p-country">アメリカ</td><td class="p-years">1928〜1987</td><td>シルクスクリーンで商品や有名人を描いた、ポップ・アートの旗手。</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section class="era" id="era7">
+        <h2 class="era-title">日本</h2>
+        <div class="era-sub">Japan</div>
+        <div class="table-scroll"><table class="people">
+          <thead><tr><th>名前</th><th>国</th><th>生没年</th><th>解説</th></tr></thead>
+          <tbody><tr><td class="p-name">雪舟</td><td class="p-country">日本</td><td class="p-years">1420〜1506</td><td>中国で水墨画を学び、日本の水墨画を大成した室町時代の画僧。</td></tr><tr><td class="p-name">狩野永徳</td><td class="p-country">日本</td><td class="p-years">1543〜1590</td><td>織田信長・豊臣秀吉に仕え、豪壮な障壁画を描いた安土桃山時代の絵師。</td></tr><tr><td class="p-name">尾形光琳</td><td class="p-country">日本</td><td class="p-years">1658〜1716</td><td>《燕子花図屏風》《紅白梅図屏風》で知られる、琳派を代表する絵師。</td></tr><tr><td class="p-name">伊藤若冲</td><td class="p-country">日本</td><td class="p-years">1716〜1800</td><td>鶏や植物を極めて緻密に、鮮やかに描いた江戸時代中期の絵師。</td></tr><tr><td class="p-name">喜多川歌麿</td><td class="p-country">日本</td><td class="p-years">1753頃〜1806</td><td>美人大首絵で人気を博した浮世絵師。</td></tr><tr><td class="p-name">葛飾北斎</td><td class="p-country">日本</td><td class="p-years">1760〜1849</td><td>《富嶽三十六景》の「神奈川沖浪裏」で知られ、ヨーロッパの画家にも影響を与えた。</td></tr><tr><td class="p-name">歌川広重</td><td class="p-country">日本</td><td class="p-years">1797〜1858</td><td>《東海道五十三次》など、叙情的な風景版画で知られる浮世絵師。</td></tr><tr><td class="p-name">歌川国芳</td><td class="p-country">日本</td><td class="p-years">1798〜1861</td><td>武者絵や戯画で人気を集めた、奇想あふれる浮世絵師。</td></tr><tr><td class="p-name">黒田清輝</td><td class="p-country">日本</td><td class="p-years">1866〜1924</td><td>フランスで学び、外光派の明るい画風を日本に紹介した洋画家。</td></tr><tr><td class="p-name">横山大観</td><td class="p-country">日本</td><td class="p-years">1868〜1958</td><td>輪郭線を使わない朦朧体を試み、近代日本画を築いた日本画家。</td></tr><tr><td class="p-name">岡本太郎</td><td class="p-country">日本</td><td class="p-years">1911〜1996</td><td>「芸術は爆発だ」の言葉と《太陽の塔》で知られる。</td></tr></tbody>
+        </table></div>
+      </section>
+
+    <a href="gallery.html" class="back-link">← Gallery に戻る</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Fragments of Color</div>
+      <div class="footer-note">
+        当サイトの文章・画像のAI学習および無断転載を禁じます。<br>
+        &copy; Fragments of Color. Personal fan site.
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
